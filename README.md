@@ -4,11 +4,11 @@
 
 > 一则林间篝火童话：长夜漫漫，别让最后一簇火熄灭。
 
-《守夜小狐 EMBERFOX》是一款**单文件、离线可玩、约 0.21 MB** 的原创像素篝火生存小游戏。你将扮演围着青色围巾的小狐，在月夜林间空地守住与自身灵火相连的篝火，熬过三夜，迎接破晓。
+《守夜小狐 EMBERFOX》是一款**单文件、离线可玩、约 0.21 MB** 的原创像素篝火生存小游戏。你将扮演围着青色围巾的小狐，在月夜林间空地守住与自身灵火相连的篝火，熬过三夜，迎接破晓。当前 v1.2.1 成品为 212,502 字节（约 207.5 KiB）。
 
-> **English TL;DR:** Emberfox is a complete, original pixel-art campfire survival game in a single ~206 KB offline HTML file. Survive three nights, pick firefly blessings, defeat an antlered nightmare boss, and keep the hearth alive until dawn. Full English notes: [README.en.md](README.en.md). Made by 守夜小狐制作组 with AI assistance; code MIT, original art/audio CC BY 4.0.
+> **English TL;DR:** Emberfox is a complete, original pixel-art campfire survival game in a single ~208 KiB offline HTML file. Survive three nights, pick firefly blessings, defeat an antlered nightmare boss, and keep the hearth alive until dawn. Full English notes: [README.en.md](README.en.md). Made by 守夜小狐制作组 with AI assistance; code MIT, original art/audio CC BY 4.0.
 
-- **主文件：** [index.html](index.html)（约 206 KB，远低于 20 MB）
+- **主文件：** [index.html](index.html)（约 208 KiB，远低于 20 MB）
 - **在线试玩：** <https://ww3504615-spec.github.io/emberfox/>
 - **开源仓库：** <https://github.com/ww3504615-spec/emberfox>
 - **离线下载：** [Releases](https://github.com/ww3504615-spec/emberfox/releases)（也可直接下载仓库里的 [index.html](index.html)）
@@ -19,6 +19,11 @@
 - **推荐环境：** Chrome / Edge / Firefox / Safari 桌面版；手机支持横屏触控与全屏游玩
 - **画面与声音：** 全部由代码实时绘制、实时合成，不包含任何第三方图片、音频或字体文件
 
+> ### v1.2.1 更新：通关结算页的可选自愿支持入口
+> - 通关「天亮了！」结算页底部新增一行低打扰的成年支持入口，指向爱发电。它只是普通外链：不改变玩法、数值、掉落、评级与结局，不解锁内容，不强制付费，未成年人请勿赞助；不想赞助直接忽略即可。
+> - 入口不会随页面加载自动联网，也不含追踪脚本；仍保留离线可玩与零外部请求。键盘聚焦链接后按 Enter / Space 保留原生链接行为，不会误触发「再守一夜」。
+> - 这是可选的游戏外支持；原有免费内容、README 支持说明与 ¥8/月（建议仅 1 个月、无需连续）方案均未改变。
+>
 > ### v1.2 更新：操控位置自定义
 > - **摇杆、冲刺键都能拖到顺手的位置**：触屏在标题页点右上角「滑杆」图标，或在游戏暂停菜单点 **「调整操控位置」** 即可进入布局编辑；按住摇杆或冲刺键直接拖动，松手立即保存，位置会自动适应不同屏幕与横竖屏尺寸。
 > - **新默认位置更靠内**：即使不调整，v1.2 的默认摇杆和冲刺键也比 v1.1 更远离屏幕底角，拇指不必再够到最边缘。
@@ -152,7 +157,7 @@
 
 ```
 emberfox/
-├─ index.html                 # 成品：单文件可玩游戏（约 206 KB）
+├─ index.html                 # 成品：单文件可玩游戏（约 208 KiB）
 ├─ README.md
 ├─ build.py                   # 仅用 Python 3 标准库，把 src 内联成 index.html
 ├─ screenshots/               # 桌面与手机横屏的标题、战斗、祝福、操控布局、通关截图
@@ -184,6 +189,13 @@ python build.py
 ## 验证记录
 
 发布前使用无头 Chrome 做了真实加载、截屏、键鼠与触屏模拟，以及完整流程 / 数值试玩。各版本累计结果如下：
+
+### v1.2.1 支持入口轮
+
+- **构建：** `build.py` 成功生成单文件 `index.html`（212,502 bytes），版本钩子为 `1.2.1`。
+- **真实回溯到通关的浏览器检查：** 在隔离的本地 QA 副本中通过游戏自带调试接口连续渡过三夜抵达 `victory`；标题页时支持链接不可见，结算页时可见；链接为 https://ifdian.net/a/emberfox ，`target=_blank`、`rel="noopener noreferrer"`，文案明确“成年朋友”“完全自愿，不解锁内容”“未成年人请勿赞助”。
+- **低打扰：** 该入口位于主要按钮之后，仅通关结算页出现；加载至通关时 `performance.getEntriesByType('resource').length === 0`，没有自动外联。触发 Enter / Space 键盘事件时未被游戏全局键处理取消，模式保持 `victory`，不会误重开。未点击链接、未付款、未自充。
+- **范围：** 本次只增加结算页可选外链、版本号与文档；前两轮发布的预告/开发者手记不需要重剪。此轮针对该改动做了构建与浏览器验证，未把历史完整回归数据改写为本次全部重跑。
 
 ### v1.2 最终版本轮
 

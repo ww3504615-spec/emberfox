@@ -707,6 +707,11 @@ button { font: inherit; }
 @keyframes recordWiggle { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-2px); } }
 .victory-modal .modal-actions { margin-top: 16px; }
 .victory-modal .modal-actions .pixel-btn.primary { background: linear-gradient(180deg, #ffe295 0%, #ffc974 46%, #f6a456 100%); }
+.support-note { margin: 13px auto 0; padding-top: 9px; max-width: 560px; border-top: 1px solid rgba(255, 224, 150, .16); line-height: 1.4; }
+.support-link { display: inline-block; color: #ecd4a2; font-size: 13px; font-weight: 700; letter-spacing: .03em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(236, 212, 162, .55); border-radius: 2px; }
+.support-link:hover { color: #fff2ce; text-decoration-color: #fff2ce; }
+.support-link:focus-visible { outline: 2px dashed #ffe08a; outline-offset: 4px; color: #fff2ce; }
+.support-note span { display: block; margin-top: 2px; font-size: 11px; letter-spacing: .02em; color: #b7c3c3; }
 
 /* ---------- custom touch layout editor ---------- */
 .layout-entry {
@@ -1072,6 +1077,10 @@ button { font: inherit; }
           <button id="btn-again" class="pixel-btn primary" type="button"><span class="btn-label">再守一夜</span><span class="btn-key">ENTER</span></button>
           <button id="btn-victory-home" class="pixel-btn ghost" type="button"><span class="btn-label">回到标题</span></button>
         </div>
+        <p class="support-note">
+          <a class="support-link" href="https://ifdian.net/a/emberfox" target="_blank" rel="noopener noreferrer">喜欢这段守夜？成年朋友可以请制作组喝杯热可可</a>
+          <span>¥8/月，建议仅 1 个月，无需连续 · 完全自愿，不解锁内容 · 未成年人请勿赞助</span>
+        </p>
       </div>
     </section>
 
@@ -4278,6 +4287,8 @@ function onKeyDown(e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const code = e.code;
   const mode = state.mode;
+  // Let the victory screen's optional support link keep native keyboard activation.
+  if (e.target instanceof HTMLAnchorElement && (code === 'Enter' || code === 'NumpadEnter' || code === 'Space')) return;
   if (code === 'Space' || code === 'ArrowUp' || code === 'ArrowDown' || code === 'ArrowLeft' || code === 'ArrowRight') e.preventDefault();
   if (code === 'KeyM') {
     if (!e.repeat) toggleMute();
@@ -5042,7 +5053,7 @@ function boot() {
 
 /* A deliberately small debug surface used by the automated play-test. */
 window.EmberfoxDebug = {
-  version: '1.2.0',
+  version: '1.2.1',
   layout: () => Object.assign({}, view, { fullscreen: isFullscreen(), arena: Object.assign({}, ARENA), innerW: window.innerWidth, innerH: window.innerHeight }),
   controls: () => ({ open: controlsOpen, layout: copyControlLayout(controlLayout), defaults: copyControlLayout(DEFAULT_CONTROL_LAYOUT), view: view.controls }),
   state: () => ({

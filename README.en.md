@@ -2,11 +2,15 @@
 
 [中文说明](README.md) · **Play online:** <https://ww3504615-spec.github.io/emberfox/> · **Source & downloads:** <https://github.com/ww3504615-spec/emberfox> · **40s trailer:** [Bilibili](https://www.bilibili.com/video/BV1pN2PzEExE/) · [MP4](https://github.com/ww3504615-spec/emberfox/releases/download/v1.2.0/emberfox-trailer.mp4)
 
-Emberfox is a compact, original pixel-art survival game packed into **one offline HTML file (about 206 KB)**. You are a little fox with a teal scarf, bound to a hearth at the edge of a moonlit forest. Survive three nights until dawn, choose firefly blessings, and keep the last flame alive.
+Emberfox is a compact, original pixel-art survival game packed into **one offline HTML file (about 208 KiB)**. You are a little fox with a teal scarf, bound to a hearth at the edge of a moonlit forest. Survive three nights until dawn, choose firefly blessings, and keep the last flame alive.
 
 Read the Chinese development retrospective, [How Emberfox was made](https://www.bilibili.com/opus/1286993122126987270), for the three-night pacing, single-file trade-offs, and the boundaries of AI-assisted development.
 
 Also watch the new 77-second [developer diary on Bilibili](https://www.bilibili.com/video/BV1tD2AzZEdD/) (Chinese on-screen captions, no voice-over): what AI assisted with, the three-night pacing, a playtest-driven controls change, and our production disclosures.
+
+## v1.2.1 update
+
+The dawn victory summary now includes one small, optional adult support link to Afdian, placed below the main buttons. It is a plain external link: gameplay, balance, ranks and endings are unchanged, no content is gated, and minors are asked not to sponsor. Nothing contacts the network while loading or playing, and keyboard activation of the focused link no longer collides with the victory-screen restart shortcuts. The free game and its existing support options remain unchanged.
 
 ## Why it stands out
 
@@ -51,6 +55,8 @@ Rebuild: `cd emberfox && python build.py` (or run from the repository root).
 ## Verification
 
 Final v1.2 checks: 35/35 touch layout & control tests, 17/17 desktop regression checks, zero runtime errors. Earlier full-screen baseline: 40/40 desktop flow and 30/30 mobile tests. A no-cheat kiting bot finished 12/12 full runs (S×2, A×4, B×6).
+
+For v1.2.1, the rebuilt single HTML was opened in a real browser with a local QA driver that advanced the actual game state through all three nights to the victory screen. The support link was hidden on the title screen, visible only on victory, used the expected Afdian URL, and caused zero resource requests. Keyboard events on it stayed in victory mode instead of restarting. We did not click the link, donate or recharge our own account.
 
 ## License & support
 

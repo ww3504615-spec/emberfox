@@ -583,6 +583,8 @@ function onKeyDown(e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const code = e.code;
   const mode = state.mode;
+  // Let the victory screen's optional support link keep native keyboard activation.
+  if (e.target instanceof HTMLAnchorElement && (code === 'Enter' || code === 'NumpadEnter' || code === 'Space')) return;
   if (code === 'Space' || code === 'ArrowUp' || code === 'ArrowDown' || code === 'ArrowLeft' || code === 'ArrowRight') e.preventDefault();
   if (code === 'KeyM') {
     if (!e.repeat) toggleMute();

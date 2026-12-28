@@ -699,6 +699,11 @@ button { font: inherit; }
 @keyframes recordWiggle { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-2px); } }
 .victory-modal .modal-actions { margin-top: 16px; }
 .victory-modal .modal-actions .pixel-btn.primary { background: linear-gradient(180deg, #ffe295 0%, #ffc974 46%, #f6a456 100%); }
+.support-note { margin: 13px auto 0; padding-top: 9px; max-width: 560px; border-top: 1px solid rgba(255, 224, 150, .16); line-height: 1.4; }
+.support-link { display: inline-block; color: #ecd4a2; font-size: 13px; font-weight: 700; letter-spacing: .03em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(236, 212, 162, .55); border-radius: 2px; }
+.support-link:hover { color: #fff2ce; text-decoration-color: #fff2ce; }
+.support-link:focus-visible { outline: 2px dashed #ffe08a; outline-offset: 4px; color: #fff2ce; }
+.support-note span { display: block; margin-top: 2px; font-size: 11px; letter-spacing: .02em; color: #b7c3c3; }
 
 /* ---------- custom touch layout editor ---------- */
 .layout-entry {

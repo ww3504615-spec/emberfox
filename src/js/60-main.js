@@ -50,7 +50,7 @@ function boot() {
 
 /* A deliberately small debug surface used by the automated play-test. */
 window.EmberfoxDebug = {
-  version: '1.2.0',
+  version: '1.2.1',
   layout: () => Object.assign({}, view, { fullscreen: isFullscreen(), arena: Object.assign({}, ARENA), innerW: window.innerWidth, innerH: window.innerHeight }),
   controls: () => ({ open: controlsOpen, layout: copyControlLayout(controlLayout), defaults: copyControlLayout(DEFAULT_CONTROL_LAYOUT), view: view.controls }),
   state: () => ({
