@@ -6,6 +6,8 @@ Emberfox is a compact, original pixel-art survival game packed into **one offlin
 
 Read the Chinese development retrospective, [How Emberfox was made](https://www.bilibili.com/opus/1286993122126987270), for the three-night pacing, single-file trade-offs, and the boundaries of AI-assisted development.
 
+Also watch the new 77-second [developer diary on Bilibili](https://www.bilibili.com/video/BV1tD2AzZEdD/) (Chinese on-screen captions, no voice-over): what AI assisted with, the three-night pacing, a playtest-driven controls change, and our production disclosures.
+
 ## Why it stands out
 
 - **One file, zero dependencies:** hand-crafted pixel sprites, procedural forest, living pixel fire, synthesized chiptune soundtrack and 20+ sound effects. No external images, audio, fonts or network requests.
