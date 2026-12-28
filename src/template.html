@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#070d1c">
+<title>守夜小狐 EMBERFOX · 像素篝火生存战</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div id="viewport">
+  <main id="stage" aria-label="守夜小狐 EMBERFOX，一款像素篝火生存小游戏">
+    <canvas id="game" width="480" height="270" role="img" aria-label="月夜林间空地，一只围着青色围巾的小狐守在篝火旁。"></canvas>
+    <div id="fx-scanlines" aria-hidden="true"></div>
+
+    <div id="hud" class="hidden" aria-live="off">
+      <div class="hud-left">
+        <div class="hud-nightline"><span id="hud-night">第一夜</span><span class="hud-dot">◆</span><span id="hud-night-name">林雾初醒</span></div>
+        <div class="pip-row"><span class="pip-label">灵火</span><div id="pips" class="pips" aria-label="剩余灵火"></div></div>
+      </div>
+      <div class="hud-center">
+        <div id="hud-timer" class="hud-timer">00:36</div>
+        <div class="hud-track"><div id="hud-progress" class="hud-progress"></div></div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-score-label">荧火值</div>
+        <div id="hud-score" class="hud-score">000000</div>
+        <div id="hud-combo" class="hud-combo"></div>
+      </div>
+      <div id="boss-bar" class="boss-bar hidden" aria-label="夜魇生命值">
+        <span class="boss-name">夜魇</span>
+        <div class="boss-track"><i id="boss-fill"></i></div>
+        <span class="boss-mark">✦</span>
+      </div>
+      <div class="dash-hud" id="dash-hud">
+        <span class="keycap keycap-small">SPACE</span>
+        <span class="dash-name">灵火冲刺</span>
+        <span class="dash-meter"><i id="dash-fill"></i></span>
+        <span id="dash-state" class="dash-state">就绪</span>
+      </div>
+      <div class="hud-hints"><span class="keycap keycap-small">P</span> 暂停 <span class="hint-sep">·</span> <span class="keycap keycap-small">M</span> 音效</div>
+    </div>
+
+    <div id="quick-tools">
+      <button id="btn-controls" class="icon-btn hidden" type="button" aria-label="调整操控位置" title="调整操控位置">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h3v2H1zM6 1h4v4H6zM12 2h3v2h-3zM1 7h6v2H1zM9 6h4v4H9zM1 12h3v2H1zM6 11h4v4H6zM12 12h3v2h-3z"/></svg>
+      </button>
+      <button id="btn-fullscreen" class="icon-btn" type="button" aria-label="进入全屏" title="进入全屏 (F)" aria-pressed="false">
+        <svg id="svg-fs-enter" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v2H3v4H1zM9 1h6v6h-2V3H9zM1 9h2v4h4v2H1zM13 9h2v6H9v-2h4z"/></svg>
+        <svg id="svg-fs-exit" class="hidden" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 6H1V4h3V1h2zM10 6V1h2v3h3v2zM6 10v5H4v-3H1v-2zM10 10h5v2h-3v3h-2z"/></svg>
+      </button>
+      <button id="btn-pause" class="icon-btn hidden" type="button" aria-label="暂停游戏" title="暂停 (P)">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="4" height="12"/><rect x="9" y="2" width="4" height="12"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="切换声音" title="声音 (M)" aria-pressed="false">
+        <svg id="svg-sound-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><rect x="11" y="5" width="2" height="6"/><rect x="14" y="3" width="1" height="10"/></svg>
+        <svg id="svg-sound-off" class="hidden" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 5h2v2h2v2h-2v2h-2v-2h-2V7h2z"/></svg>
+      </button>
+    </div>
+
+    <div id="banner" class="banner hidden" aria-live="polite">
+      <div id="banner-kicker" class="banner-kicker">THE FIRST NIGHT</div>
+      <div id="banner-title" class="banner-title">第一夜 · 林雾初醒</div>
+      <div class="banner-rule"><i></i><b></b><i></i></div>
+      <div id="banner-sub" class="banner-sub">守住篝火，直到破晓</div>
+    </div>
+
+    <section id="screen-title" class="screen title-screen" aria-labelledby="title-heading">
+      <div id="title-ui" class="title-ui">
+        <div class="title-copy">
+          <p class="eyebrow"><span class="star">✦</span> 一 则 林 间 篝 火 童 话 <span class="star">✦</span></p>
+          <h1 id="title-heading" class="title-cn">守夜小狐</h1>
+          <p class="tagline">长夜漫漫，别让最后一簇火熄灭。</p>
+        </div>
+        <div class="title-actions">
+          <button id="btn-start" class="pixel-btn primary" type="button"><span class="btn-label">点燃篝火</span><span class="btn-key">ENTER</span></button>
+          <p id="best-line" class="best-line">最佳守夜记录 · 尚未启程</p>
+        </div>
+        <div class="title-foot">
+          <span class="hint"><span class="keycap">W A S D</span> 移动</span>
+          <span class="hint"><span class="keycap">SPACE</span> 灵火冲刺</span>
+          <span class="hint"><span class="keycap">P</span> 暂停</span>
+          <span class="hint"><span class="keycap">M</span> 音效</span>
+        </div>
+        <div class="title-foot title-foot-touch">
+          <span class="hint"><span class="keycap">左摇杆</span> 移动</span>
+          <span class="hint"><span class="keycap">冲刺键</span> 闪避</span>
+          <span class="hint">暂停菜单可调整操控位置</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-boon" class="screen overlay hidden" aria-labelledby="boon-heading">
+      <div class="boon-panel">
+        <p id="boon-kicker" class="over-kicker">第 一 夜 · 已 渡 过</p>
+        <h2 id="boon-heading" class="over-title">拾取一缕火光</h2>
+        <p class="over-desc">夜尽时篝火会温暖你：恢复 1 点灵火，再选择一枚火种祝福继续守夜。</p>
+        <div id="boon-cards" class="boon-cards"></div>
+        <p class="boon-tip"><span class="keycap keycap-small">1</span><span class="keycap keycap-small">2</span><span class="keycap keycap-small">3</span><span>亦可选择</span></p>
+      </div>
+    </section>
+
+    <section id="screen-pause" class="screen overlay hidden" aria-labelledby="pause-heading">
+      <div class="modal pause-modal">
+        <p class="over-kicker">TAKE A BREATH</p>
+        <h2 id="pause-heading" class="over-title">林风暂歇</h2>
+        <p class="modal-desc">篝火会等你回来。</p>
+        <div class="pause-list">
+          <div><span class="keycap">W A S D</span><span class="keycap">↑ ↓ ← →</span><b>移动</b></div>
+          <div><span class="keycap">SPACE</span><span class="keycap">SHIFT</span><b>灵火冲刺 · 冲刺瞬间不会受伤</b></div>
+          <div><span class="keycap">P</span><span class="keycap">ESC</span><b>继续守夜</b></div>
+        </div>
+        <div class="pause-list pause-list-touch">
+          <div><span class="touch-chip">左摇杆</span><b>移动 · 火弹会自动追向附近的暗影</b></div>
+          <div><span class="touch-chip">冲刺键</span><b>灵火冲刺 · 冲刺瞬间不会受伤</b></div>
+          <div><span class="touch-chip">暂停</span><b>右上角按钮可暂停或静音</b></div>
+        </div>
+        <button id="btn-controls-pause" class="layout-entry" type="button"><span aria-hidden="true">✥</span> 调整操控位置（可拖动摇杆与冲刺键）</button>
+        <div class="modal-actions">
+          <button id="btn-resume" class="pixel-btn primary" type="button"><span class="btn-label">继续守夜</span></button>
+          <button id="btn-pause-restart" class="pixel-btn secondary" type="button"><span class="btn-label">重新开始</span></button>
+          <button id="btn-pause-home" class="pixel-btn ghost" type="button"><span class="btn-label">回到标题</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-controls" class="screen controls-overlay hidden" aria-labelledby="controls-heading">
+      <div id="controls-panel" class="controls-panel">
+        <div class="controls-head">
+          <p class="controls-kicker">触 控 布 局</p>
+          <h2 id="controls-heading" class="controls-title">调整操控位置</h2>
+          <p class="controls-tip">按住<strong>摇杆</strong>或<strong>冲刺键</strong>，拖到顺手的位置；松手即保存，适应不同屏幕与握姿。</p>
+        </div>
+        <div class="controls-actions">
+          <button id="btn-controls-reset" class="pixel-btn ghost compact" type="button"><span class="btn-label">恢复默认</span></button>
+          <button id="btn-controls-done" class="pixel-btn primary compact" type="button"><span class="btn-label">完成</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-over" class="screen overlay hidden" aria-labelledby="over-heading">
+      <div class="modal result-modal">
+        <p class="over-kicker danger">THE FLAME FADED</p>
+        <h2 id="over-heading" class="over-title">火熄了……</h2>
+        <p id="over-line" class="modal-desc">夜还很深，但小狐已经记住了火的温度。</p>
+        <div class="result-stats">
+          <div><span>抵达</span><b id="over-night">第一夜</b></div>
+          <div><span>荧火值</span><b id="over-score">0</b></div>
+          <div><span>驱散暗影</span><b id="over-kills">0</b></div>
+        </div>
+        <p id="over-best" class="record-line"></p>
+        <div class="modal-actions">
+          <button id="btn-retry" class="pixel-btn primary" type="button"><span class="btn-label">再点一次火</span><span class="btn-key">R</span></button>
+          <button id="btn-home" class="pixel-btn ghost" type="button"><span class="btn-label">回到标题</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-victory" class="screen overlay victory-overlay hidden" aria-labelledby="victory-heading">
+      <div class="modal victory-modal" id="victory-modal" data-rank="A">
+        <p class="over-kicker warm">DAWN BREAKS</p>
+        <div class="victory-head">
+          <div class="rank-badge" aria-label="本局评级"><span id="rank-letter">A</span><small>守夜评级</small></div>
+          <div class="victory-heading">
+            <h2 id="victory-heading" class="over-title victory-title">天亮了！</h2>
+            <p id="rank-title" class="rank-title">长夜守望者</p>
+          </div>
+        </div>
+        <p id="victory-line" class="modal-desc">第一缕晨光落在小狐的鼻尖，夜魇化作林间的薄雾。</p>
+        <div class="result-stats victory-stats">
+          <div><span>驱散暗影</span><b id="victory-kills">0</b></div>
+          <div><span>收集星火</span><b id="victory-pickups">0</b></div>
+          <div><span>最高连击</span><b id="victory-combo">0</b></div>
+          <div><span>剩余灵火</span><b id="victory-hp">0</b></div>
+        </div>
+        <div class="final-score-row">
+          <span>本局荧火值</span><b id="victory-score">0</b><em id="victory-record" class="new-record hidden">新纪录！</em>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-again" class="pixel-btn primary" type="button"><span class="btn-label">再守一夜</span><span class="btn-key">ENTER</span></button>
+          <button id="btn-victory-home" class="pixel-btn ghost" type="button"><span class="btn-label">回到标题</span></button>
+        </div>
+      </div>
+    </section>
+
+    <div id="touch-ui" class="hidden" aria-hidden="true">
+      <div id="joystick-zone">
+        <div id="joystick-base"><div id="joystick-knob"></div></div>
+      </div>
+      <button id="btn-dash-touch" type="button" tabindex="-1">
+        <span class="touch-dash-cn">冲刺</span>
+        <span class="touch-dash-en">DASH</span>
+      </button>
+    </div>
+
+  </main>
+  <div id="rotate-hint" aria-hidden="true">
+    <div class="rotate-glyph">▭</div>
+    <p>横屏游玩，火光更清晰</p>
+  </div>
+</div>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

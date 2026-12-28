@@ -1,0 +1,7 @@
+# local tools and packaging artifacts (not part of the source repository)
+*.zip
+.tools/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

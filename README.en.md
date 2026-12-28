@@ -1,0 +1,57 @@
+# Emberfox — A Tiny Pixel Campfire Survival Tale
+
+[中文说明](README.md) · **Play online:** <https://ww3504615-spec.github.io/emberfox/> · **Source & downloads:** <https://github.com/ww3504615-spec/emberfox>
+
+Emberfox is a compact, original pixel-art survival game packed into **one offline HTML file (about 206 KB)**. You are a little fox with a teal scarf, bound to a hearth at the edge of a moonlit forest. Survive three nights until dawn, choose firefly blessings, and keep the last flame alive.
+
+## Why it stands out
+
+- **One file, zero dependencies:** hand-crafted pixel sprites, procedural forest, living pixel fire, synthesized chiptune soundtrack and 20+ sound effects. No external images, audio, fonts or network requests.
+- **Complete two-minute loop:** three escalating nights, three enemy archetypes, an antlered nightmare boss, ten stackable boons, combo scoring and S/A/B/C ranks.
+- **Desktop and mobile:** keyboard/mouse on Windows/macOS/Linux; full-bleed landscape touch layout on Android with automatic native fullscreen request, notch-safe HUD and draggable/re-sizable joystick & dash button.
+- **Built carefully:** automated regression tests cover desktop flow, touch controls, layout persistence and multiple aspect ratios.
+- **Original and transparent:** created by 守夜小狐制作组 with AI assistance; no third-party assets. Source code: MIT. Original artwork/audio: CC BY 4.0.
+
+## Play
+
+Open [index.html](index.html) in any modern browser, or play online at <https://ww3504615-spec.github.io/emberfox/>.
+
+### Controls
+
+| Action | Keyboard | Touch (landscape) |
+| --- | --- | --- |
+| Move | `WASD` / arrow keys | virtual joystick |
+| Ember dash | `Space` / `Shift` | “冲刺 DASH” button |
+| Pause / resume | `P` / `Esc` | pause icon, top-right |
+| Fullscreen | `F` or toolbar icon | auto-requested on start; toolbar icon |
+| Mute | `M` | speaker icon, top-right |
+| Pick a boon | click or `1` `2` `3` | tap a card |
+| Customize controls | — | sliders icon on title, or Pause → “调整操控位置”; drag controls, release to save |
+
+Ember bolts auto-target the nearest shadow. Dash grants brief invulnerability. The bonfire burns nearby small enemies and restores one flame point between nights.
+
+## Repository layout
+
+```
+index.html          built single-file game
+src/                original modular source (CSS / JS / HTML)
+build.py            Python 3 stdlib build script -> index.html
+screenshots/        desktop & mobile captures
+LICENSE             MIT License (code)
+LICENSE-ASSETS.md   CC BY 4.0 (original art, music & screenshots)
+README.md / README.en.md
+```
+
+Rebuild: `cd emberfox && python build.py` (or run from the repository root).
+
+## Verification
+
+Final v1.2 checks: 35/35 touch layout & control tests, 17/17 desktop regression checks, zero runtime errors. Earlier full-screen baseline: 40/40 desktop flow and 30/30 mobile tests. A no-cheat kiting bot finished 12/12 full runs (S×2, A×4, B×6).
+
+## License & support
+
+- Code: [MIT License](LICENSE).
+- Original art, music and screenshots: [CC BY 4.0](LICENSE-ASSETS.md).
+- The game is free to play. Optional voluntary support helps the creator keep making tiny worlds; never required, never aimed at minors, and no in-game advantages are sold.
+
+If this little hearth brightened your night, a star on GitHub or a friendly game video is a wonderful way to support it.
