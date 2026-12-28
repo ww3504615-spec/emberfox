@@ -1,6 +1,6 @@
 # Emberfox — A Tiny Pixel Campfire Survival Tale
 
-[中文说明](README.md) · **Play online:** <https://ww3504615-spec.github.io/emberfox/> · **Source & downloads:** <https://github.com/ww3504615-spec/emberfox>
+[中文说明](README.md) · **Play online:** <https://ww3504615-spec.github.io/emberfox/> · **Source & downloads:** <https://github.com/ww3504615-spec/emberfox> · **40s trailer:** [MP4](https://github.com/ww3504615-spec/emberfox/releases/download/v1.2.0/emberfox-trailer.mp4)
 
 Emberfox is a compact, original pixel-art survival game packed into **one offline HTML file (about 206 KB)**. You are a little fox with a teal scarf, bound to a hearth at the edge of a moonlit forest. Survive three nights until dawn, choose firefly blessings, and keep the last flame alive.
 

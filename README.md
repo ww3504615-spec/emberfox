@@ -12,6 +12,7 @@
 - **在线试玩：** <https://ww3504615-spec.github.io/emberfox/>
 - **开源仓库：** <https://github.com/ww3504615-spec/emberfox>
 - **离线下载：** [Releases](https://github.com/ww3504615-spec/emberfox/releases)（也可直接下载仓库里的 [index.html](index.html)）
+- **40 秒实机预告：** [观看 MP4](https://github.com/ww3504615-spec/emberfox/releases/download/v1.2.0/emberfox-trailer.mp4)（B 站发布后也会附视频链接）
 - **运行方式：** 直接用现代浏览器打开，双击即可游玩；无需安装、无需联网、无须本地服务器
 - **推荐环境：** Chrome / Edge / Firefox / Safari 桌面版；手机支持横屏触控与全屏游玩
 - **画面与声音：** 全部由代码实时绘制、实时合成，不包含任何第三方图片、音频或字体文件
