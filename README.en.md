@@ -54,6 +54,6 @@ Final v1.2 checks: 35/35 touch layout & control tests, 17/17 desktop regression 
 
 - Code: [MIT License](LICENSE).
 - Original art, music and screenshots: [CC BY 4.0](LICENSE-ASSETS.md).
-- The game is free to play. Optional voluntary support helps the creator keep making tiny worlds; never required, never aimed at minors, and no in-game advantages are sold.
+- The game is free to play: every blessing and ending is available without paying, and no in-game advantages are sold. Optional voluntary support helps the creator keep making tiny worlds and is never required or aimed at minors. On Bilibili, the [trailer page](https://www.bilibili.com/video/BV1pN2PzEExE/) offers the platform's native “充电” (Charge) button for any supporter who wants it.
 
 If this little hearth brightened your night, a star on GitHub or a friendly game video is a wonderful way to support it.
