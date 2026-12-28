@@ -4,6 +4,8 @@
 
 Emberfox is a compact, original pixel-art survival game packed into **one offline HTML file (about 206 KB)**. You are a little fox with a teal scarf, bound to a hearth at the edge of a moonlit forest. Survive three nights until dawn, choose firefly blessings, and keep the last flame alive.
 
+Read the Chinese development retrospective, [How Emberfox was made](https://www.bilibili.com/opus/1286993122126987270), for the three-night pacing, single-file trade-offs, and the boundaries of AI-assisted development.
+
 ## Why it stands out
 
 - **One file, zero dependencies:** hand-crafted pixel sprites, procedural forest, living pixel fire, synthesized chiptune soundtrack and 20+ sound effects. No external images, audio, fonts or network requests.
